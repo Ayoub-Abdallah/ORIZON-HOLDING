@@ -23,6 +23,17 @@
   --invert-fg: oklch(0.06 0.008 260);
 }
 
+/* Layout unit: 1/786 of the design's width. Header, footer and landing page are measured in it,
+   so the composition keeps its exact proportions on every desktop width. */
+:root {
+  --u: 1.832px;
+}
+@media (min-width: 1180px) {
+  :root {
+    --u: clamp(1.5px, calc(100vw / 786), 2.5px);
+  }
+}
+
 .tone-dark {
   --bg: var(--ink);
   --fg: oklch(0.94 0.005 90);
@@ -56,6 +67,9 @@
 }
 
 @theme inline {
+  /* Width from which the full desktop composition applies. */
+  --breakpoint-desk: 73.75rem;
+
   --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui";
-import { openChat } from "./reveal";
+import { Button } from "./ui";
+import { openChat } from "@/components/site/reveal";
 
 export function ChatButton({ label = "Ask the AI concierge", variant = "secondary" }: { label?: string; variant?: "primary" | "secondary" | "ghost" }) {
   return (

@@ -45,6 +45,16 @@ export function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const seen = useRef(0);
+  const [pastHero, setPastHero] = useState(false);
+
+  // Page banners stay uncluttered: the launcher appears once the visitor scrolls.
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.35);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const hidden = !pastHero && !open && unread === 0;
 
   // On phones the chat is full-screen: stop the page behind it from scrolling.
   useEffect(() => {
@@ -289,7 +299,7 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Open chat"}
         aria-expanded={open}
-        className={cn("group relative h-14", open ? "hidden sm:flex" : "flex", " items-center gap-2 rounded-full border border-white/15 bg-black pl-4 pr-5 text-sm font-medium text-white shadow-[0_20px_50px_-10px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.04)] transition-transform hover:scale-[1.03]")}
+        className={cn("group relative h-14", open ? "hidden sm:flex" : "flex", " items-center gap-2 rounded-full border border-white/15 bg-black pl-4 pr-5 text-sm font-medium text-white shadow-[0_20px_50px_-10px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.04)] transition-[transform,opacity,visibility] duration-300 hover:scale-[1.03]", hidden && "invisible opacity-0")}
       >
         <span className="absolute inset-0 -z-10 rounded-full bg-accent/40 opacity-0 blur-xl transition-opacity group-hover:opacity-100" aria-hidden />
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" strokeWidth={1.75} />}

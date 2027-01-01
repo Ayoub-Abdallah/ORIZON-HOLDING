@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import { Check, Sparkles } from "lucide-react";
+import { Check, FileText, Headset, MessagesSquare, PenLine, Quote, ScanEye, ServerCog, TrendingUp, Workflow, Fingerprint, Zap, ShieldCheck } from "lucide-react";
 import { aiSolutions } from "@/lib/content";
-import { ButtonLink, PageHero, Pill, Section, SectionHeader } from "@/components/ui";
-import { ChatButton } from "@/components/site/chat-button";
-import { CtaBand } from "@/components/sections";
-import { photo, photos } from "@/lib/images";
+import { cn } from "@/lib/utils";
+import { CallToAction, Page, PageHero, Panel, Pillars, Steps } from "@/components/design/blocks";
+import { ChatButton } from "@/components/design/chat-button";
+import { ButtonLink, Heading, Section, delay } from "@/components/design/primitives";
+import d from "@/components/design/design.module.css";
+import broad from "@/public/images/pages/broad.webp";
+import network from "@/public/images/pages/network.webp";
 
 export const metadata: Metadata = {
   title: "AI Solutions",
   description: "Private knowledge assistants, autonomous agents, document intelligence, vision and sovereign LLMs — deployed securely inside your organization.",
 };
+
+const icons = [MessagesSquare, Workflow, FileText, Headset, ScanEye, TrendingUp, ShieldCheck, PenLine];
 
 const stack = [
   { name: "Your data", items: ["Documents & wikis", "Databases & ERP", "Email & tickets", "Images & video"] },
@@ -26,102 +31,120 @@ const guarantees = [
   "Human-in-the-loop on every consequential action.",
 ];
 
+const sprint = [
+  { label: "Week 1", name: "Use-case & data audit", text: "We pick the highest-value use case and check your data is ready." },
+  { label: "Week 2", name: "Prototype", text: "A working assistant or agent on a slice of your real data." },
+  { label: "Week 3", name: "Evaluate", text: "Measured against your own test questions and success criteria." },
+  { label: "Week 4", name: "Decide", text: "A clear go/no-go, ROI case and a production roadmap." },
+];
+
 export default function AiPage() {
   return (
-    <>
-      <PageHero
-        image={photo(photos.glowLines, 1920)}
-        eyebrow="AI solutions"
-        title="Models that speak your domain, privately."
-        lead="We design, fine-tune and deploy AI systems — from copilots and agents to bespoke domain models running securely inside your walls."
-      >
-        <ButtonLink href="/contact?topic=AI%20solution#book" arrow>
-          Plan an AI Sprint
-        </ButtonLink>
-        <ChatButton label="Talk to our AI" />
-      </PageHero>
-
-      <Section tone="light" id="catalog">
-        <div className="container-x">
-          <SectionHeader eyebrow="Solution catalog" title="Proven patterns, tailored to you." lead="Each solution starts from a battle-tested blueprint and is adapted to your data, workflows and constraints." />
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {aiSolutions.map((s, i) => (
-              <article key={s.name} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 60}ms` }} className="border border-line bg-card flex flex-col p-6">
-                <span className="flex size-10 items-center justify-center bg-invert text-invert-fg">
-                  <Sparkles className="size-4" strokeWidth={1.5} />
-                </span>
-                <h3 className="mt-8 text-lg font-medium">{s.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.summary}</p>
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {s.tags.map((t) => (
-                    <Pill key={t} className="px-2.5 py-0.5 text-[11px]">{t}</Pill>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+    <Page
+      hero={
+        <PageHero
+          art={network}
+          eyebrow="AI solutions"
+          title="Models that speak your domain,"
+          soft="privately."
+          lead="We design, fine-tune and deploy AI systems — from copilots and agents to bespoke domain models running securely inside your walls."
+          pillars={
+            <Pillars
+              items={[
+                { icon: ServerCog, title: "On-prem & sovereign", text: "Runs where your data must stay." },
+                { icon: Quote, title: "Cited answers", text: "Every answer links to its source." },
+                { icon: Fingerprint, title: "Permission-aware", text: "Answers respect who is asking." },
+                { icon: Zap, title: "Weeks, not years", text: "A working pilot in 2–4 weeks." },
+              ]}
+            />
+          }
+        >
+          <ButtonLink href="/contact?topic=AI%20solution#book" variant="solid" arrow>
+            Plan an AI Sprint
+          </ButtonLink>
+          <ChatButton label="Talk to our AI" />
+        </PageHero>
+      }
+    >
+      <Section id="catalog">
+        <Heading
+          eyebrow="Solution catalog"
+          title="Proven patterns,"
+          soft="tailored to you."
+          lead="Each solution starts from a battle-tested blueprint and is adapted to your data, workflows and constraints."
+        />
+        <ul className={cn(d.tiles, d.headingBody, "sm:grid-cols-2 desk:grid-cols-4")}>
+          {aiSolutions.map((x, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={x.name} data-reveal style={delay(i)}>
+                <article className={cn(d.tile, d.glassCard)}>
+                  <span className={d.icon}>
+                    <Icon strokeWidth={1.6} />
+                  </span>
+                  <h3 className="mt-[calc(var(--u)*13)]">{x.name}</h3>
+                  <p className="flex-1">{x.summary}</p>
+                  <ul className={cn(d.tags, "mt-[calc(var(--u)*11)]")}>
+                    {x.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
-      <Section tone="dark" className="overflow-hidden">
-        <div className="container-x relative">
-          <SectionHeader align="center" eyebrow="Architecture" title="Intelligence, layered on what you already have." />
-          <div className="mt-16 grid items-stretch gap-4 lg:grid-cols-3">
+      <Section>
+        <Panel art={broad} artClassName="object-[50%_60%] opacity-90">
+          <Heading center eyebrow="Architecture" title="Intelligence, layered on" soft="what you already have." />
+          <div className={cn(d.tiles, d.headingBody, "desk:grid-cols-3")}>
             {stack.map((col, i) => (
-              <div key={col.name} data-reveal style={{ ["--delay" as string]: `${i * 100}ms` }} className={`border border-line bg-card p-7 ${i === 1 ? "ring-1 ring-accent/40 lg:-my-4 lg:py-11" : ""}`}>
-                <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-4 text-xl font-medium">{col.name}</p>
-                <ul className="mt-6 space-y-3">
+              <div
+                key={col.name}
+                className={cn(
+                  "rounded-[calc(var(--u)*7)] border p-[calc(var(--u)*13)] backdrop-blur-lg",
+                  i === 1 ? "border-white/45 bg-[#232b40]/60" : "border-white/15 bg-[#0a0d15]/60",
+                )}
+              >
+                <p className={d.index}>0{i + 1}</p>
+                <h3 className="mt-1.5 text-[calc(var(--u)*11.4)] font-semibold tracking-[-0.042em]">{col.name}</h3>
+                <ul className="mt-[calc(var(--u)*10)]">
                   {col.items.map((it) => (
-                    <li key={it} className="flex items-center gap-3 border border-line bg-white/[0.02] px-4 py-3 text-sm">
-                      <span className={`size-1.5 rounded-full ${i === 1 ? "bg-accent" : "bg-white/40"}`} /> {it}
+                    <li key={it} className="flex items-center gap-3 border-t border-white/15 py-[calc(var(--u)*6)] text-[calc(var(--u)*8.9)] text-white/85">
+                      <span className={cn("size-1.5 rounded-full", i === 1 ? "bg-[#ffb27a]" : "bg-white/50")} /> {it}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-        </div>
+        </Panel>
       </Section>
 
-      <Section tone="light">
-        <div className="container-x grid gap-16 lg:grid-cols-2">
-          <SectionHeader
-            eyebrow="Trust, by design"
-            title="Security and integrity are preconditions."
-            lead="AI earns its place only when people can rely on it. Every system we ship comes with these guarantees."
-          />
-          <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2" data-reveal>
-            {guarantees.map((g) => (
-              <li key={g} className="flex gap-3 bg-bg p-6 text-[15px]">
-                <Check className="mt-0.5 size-5 shrink-0 text-accent" /> {g}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <Section className={cn(d.split, "gap-10 desk:grid-cols-[0.8fr_1fr] desk:gap-[calc(var(--u)*40)]")}>
+        <Heading
+          eyebrow="Trust, by design"
+          title="Security and integrity"
+          soft="are preconditions."
+          lead="AI earns its place only when people can rely on it. Every system we ship comes with these guarantees."
+        />
+        <ul className={cn(d.checks, "gap-x-8 sm:grid-cols-2")} data-reveal>
+          {guarantees.map((g) => (
+            <li key={g} className="border-t border-line py-[calc(var(--u)*10)]">
+              <Check strokeWidth={2.2} /> {g}
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section tone="dark">
-        <div className="container-x">
-          <SectionHeader eyebrow="The AI Sprint" title="From idea to working pilot in weeks." />
-          <ol className="mt-16 grid gap-4 md:grid-cols-4">
-            {[
-              ["Week 1", "Use-case & data audit", "We pick the highest-value use case and check your data is ready."],
-              ["Week 2", "Prototype", "A working assistant or agent on a slice of your real data."],
-              ["Week 3", "Evaluate", "Measured against your own test questions and success criteria."],
-              ["Week 4", "Decide", "A clear go/no-go, ROI case and a production roadmap."],
-            ].map(([w, t, d], i) => (
-              <li key={w} data-reveal style={{ ["--delay" as string]: `${i * 80}ms` }} className="border border-line bg-card p-7">
-                <p className="text-xs uppercase tracking-[0.18em] text-accent">{w}</p>
-                <p className="mt-6 text-lg font-medium">{t}</p>
-                <p className="mt-2 text-sm text-muted">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <Section>
+        <Heading eyebrow="The AI Sprint" title="From idea to working pilot" soft="in weeks." />
+        <Steps items={sprint} className="desk:grid-cols-4" />
       </Section>
 
-      <CtaBand title="Put intelligence to work." lead="Bring one use case. Leave with a plan to ship it." />
-    </>
+      <CallToAction title={["Put intelligence", "to work."]} lead="Bring one use case. Leave with a plan to ship it." />
+    </Page>
   );
 }

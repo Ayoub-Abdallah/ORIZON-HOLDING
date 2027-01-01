@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Building2, FileCheck2, Handshake, KeyRound, LifeBuoy, Users } from "lucide-react";
 import { principles } from "@/lib/content";
-import { ButtonLink, PageHero, Section, SectionHeader } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { CallToAction, Delivery, Industries, Page, PageHero, Panel } from "@/components/design/blocks";
+import { ButtonLink, Heading, Section } from "@/components/design/primitives";
 import { BriefBuilder } from "@/components/forms/brief-builder";
-import { CtaBand, IndustriesGrid, ProcessSteps } from "@/components/sections";
-import { photo, photos } from "@/lib/images";
+import d from "@/components/design/design.module.css";
+import arc from "@/public/images/pages/arc.webp";
+import building from "@/public/images/pages/building.webp";
 
 export const metadata: Metadata = {
   title: "Enterprise & custom solutions",
@@ -22,73 +25,73 @@ const commitments = [
 
 export default function EnterprisePage() {
   return (
-    <>
-      <PageHero
-        image={photo(photos.lightsWall, 1920)}
-        eyebrow="Custom solutions for companies"
-        title="Built for your business. Owned by you."
-        lead="When off-the-shelf software doesn't fit, we engineer the system that does — and stay to make it better."
-      >
-        <ButtonLink href="#brief" arrow>
-          Scope my project
-        </ButtonLink>
-        <ButtonLink href="/contact#book" variant="secondary">
-          Book a call
-        </ButtonLink>
-      </PageHero>
-
-      <Section tone="light" id="brief">
-        <div className="container-x">
-          <SectionHeader
-            align="center"
-            eyebrow="Project planner"
-            title="Your plan in four steps."
-            lead="Tell us what you're building. You'll get an instant recommendation — engagement, team and timeline — and a full proposal within two business days."
-          />
-          <div className="mx-auto mt-14 max-w-5xl" data-reveal>
-            <BriefBuilder />
-          </div>
+    <Page
+      hero={
+        <PageHero
+          art={building}
+          eyebrow="Custom solutions for companies"
+          title="Built for your business."
+          soft="Owned by you."
+          lead="When off-the-shelf software doesn’t fit, we engineer the system that does — and stay to make it better."
+        >
+          <ButtonLink href="#brief" variant="solid" arrow>
+            Scope my project
+          </ButtonLink>
+          <ButtonLink href="/contact#book" variant="glass">
+            Book a call
+          </ButtonLink>
+        </PageHero>
+      }
+    >
+      <Section id="brief">
+        <Heading
+          center
+          eyebrow="Project planner"
+          title="Your plan"
+          soft="in four steps."
+          lead="Tell us what you’re building. You'll get an instant recommendation — engagement, team and timeline — and a full proposal within two business days."
+        />
+        <div className={cn(d.headingBody, "mx-auto max-w-[calc(var(--u)*560)]")} data-reveal>
+          <BriefBuilder />
         </div>
       </Section>
 
-      <Section tone="dark">
-        <div className="container-x">
-          <SectionHeader eyebrow="Our commitments" title="What every client gets." />
-          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {commitments.map(([Icon, t, d], i) => (
-              <div key={t} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 70}ms` }} className="border border-line bg-card p-7">
-                <Icon className="size-5 text-muted" strokeWidth={1.5} />
-                <p className="mt-8 text-lg font-medium">{t}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
-              </div>
+      <Section>
+        <Panel art={arc} artClassName="object-[100%_0] opacity-70 [mask-image:linear-gradient(205deg,#000_8%,transparent_46%)]">
+          <Heading eyebrow="Our commitments" title="What every" soft="client gets." />
+          <ul className={cn(d.cells, d.headingBody, "sm:grid-cols-2 desk:grid-cols-3")}>
+            {commitments.map(([Icon, t, x]) => (
+              <li key={t} className={d.cell}>
+                <span className={d.icon}>
+                  <Icon strokeWidth={1.6} />
+                </span>
+                <h3>{t}</h3>
+                <p>{x}</p>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </Panel>
       </Section>
 
-      <Section tone="light">
-        <div className="container-x">
-          <SectionHeader eyebrow="Delivery" title="Short cycles. Working software from week one." />
-          <ProcessSteps />
-          <div className="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
-            {principles.map((p) => (
-              <div key={p.name} className="border-t border-line pt-5">
-                <p className="font-medium">{p.name}</p>
-                <p className="mt-1 text-sm text-muted">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <Section>
+        <Heading eyebrow="Delivery" title="Short cycles." soft="Working software from week one." />
+        <Delivery />
+        <ul className={cn(d.cells, d.headingBody, "sm:grid-cols-2 desk:grid-cols-3 desk:!mt-[calc(var(--u)*44)]")} data-reveal>
+          {principles.map((p) => (
+            <li key={p.name} className={d.cell}>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section tone="dark">
-        <div className="container-x">
-          <SectionHeader eyebrow="Sectors" title="Where we go deep." />
-          <IndustriesGrid />
-        </div>
+      <Section>
+        <Heading eyebrow="Sectors" title="Where we" soft="go deep." />
+        <Industries />
       </Section>
 
-      <CtaBand title="Let's engineer it." />
-    </>
+      <CallToAction title={["Let’s engineer it."]} />
+    </Page>
   );
 }
