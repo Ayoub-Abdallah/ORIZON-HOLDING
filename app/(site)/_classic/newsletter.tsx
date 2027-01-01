@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
-import { useLeadSubmit } from "./fields";
+import { useLeadSubmit } from "@/components/forms/fields";
 
 export function Newsletter() {
   const { state, error, submit } = useLeadSubmit();

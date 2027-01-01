@@ -1,9 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Check, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/design/primitives";
+import d from "@/components/design/design.module.css";
+import arc from "@/public/images/pages/arc.webp";
 import { Success } from "./contact-form";
 import { Field, FormError, Honeypot, Input, Textarea, formToObject, useLeadSubmit } from "./fields";
 
@@ -82,12 +85,12 @@ export function BriefBuilder() {
   }
 
   return (
-    <div className="border border-line bg-bg p-6 md:p-10">
+    <div className="rounded-[calc(var(--u)*7)] border border-white/95 bg-[linear-gradient(160deg,rgb(255_255_255/0.94),rgb(255_255_255/0.6))] p-6 shadow-[0_1.5rem_4rem_rgb(40_50_84/0.1)] md:p-10">
       <ol className="flex items-center gap-2" aria-label="Progress">
         {steps.map((label, i) => (
           <li key={label} className="flex flex-1 flex-col gap-2">
-            <span className={cn("h-1 rounded-full transition-colors duration-500", i <= step ? "bg-accent" : "bg-card-strong")} />
-            <span className={cn("hidden text-xs sm:block", i === step ? "text-fg" : "text-faint")}>{label}</span>
+            <span className={cn("h-1 rounded-full transition-colors duration-500", i <= step ? "bg-fg" : "bg-fg/10")} />
+            <span className={cn("hidden text-[13px] sm:block", i === step ? "text-fg" : "text-faint")}>{label}</span>
           </li>
         ))}
       </ol>
@@ -123,10 +126,10 @@ export function BriefBuilder() {
                     }
                     className={cn(
                       "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-all",
-                      on ? "border-accent bg-accent/10 text-fg" : "border-line hover:border-fg/30",
+                      on ? "border-transparent bg-invert text-invert-fg" : "border-line hover:border-fg/40",
                     )}
                   >
-                    {on && <Check className="size-3.5 text-accent" />}
+                    {on && <Check className="size-3.5" />}
                     {c}
                   </button>
                 );
@@ -145,12 +148,13 @@ export function BriefBuilder() {
 
         {step === 3 && (
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] fade-up">
-            <div className="tone-dark relative overflow-hidden p-7">
+            <div className={cn(d.panel, d.night, "p-7")}>
+              <Image src={arc} alt="" className={cn(d.panelArt, "object-[100%_0] opacity-60 [mask-image:linear-gradient(205deg,#000_5%,transparent_52%)]")} sizes="(min-width: 1024px) 40vw, 100vw" />
               <div className="relative">
-                <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted">
-                  <Sparkles className="size-3.5 text-muted" /> Recommended
+                <p className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.06em] text-muted">
+                  <Sparkles className="size-3.5" /> Recommended
                 </p>
-                <p className="display mt-4 text-4xl">{result.offer}</p>
+                <p className="mt-4 text-4xl leading-tight tracking-[-0.045em]">{result.offer}</p>
                 <dl className="mt-8 space-y-4 text-sm">
                   <div>
                     <dt className="text-faint">Typical duration</dt>
@@ -165,7 +169,7 @@ export function BriefBuilder() {
                     <dd className="mt-1 text-base">{result.note}</dd>
                   </div>
                 </dl>
-                <p className="mt-8 text-xs text-faint">Indicative only. Your proposal is fixed-scope, fixed-outcome.</p>
+                <p className="mt-8 text-[13px] text-faint">Indicative only. Your proposal is fixed-scope, fixed-outcome.</p>
               </div>
             </div>
             <form
@@ -173,15 +177,15 @@ export function BriefBuilder() {
               className="relative space-y-4"
               onSubmit={async (e) => {
                 e.preventDefault();
-                const d = formToObject(e.currentTarget);
+                const form = formToObject(e.currentTarget);
                 await submit({
                   kind: "brief",
-                  name: d.name,
-                  email: d.email,
-                  company: d.company,
-                  phone: d.phone,
-                  message: d.message,
-                  website: d.website,
+                  name: form.name,
+                  email: form.email,
+                  company: form.company,
+                  phone: form.phone,
+                  message: form.message,
+                  website: form.website,
                   data: { ...brief, estimate: `${result.offer} · ${result.weeks}` },
                 });
               }}
@@ -206,7 +210,7 @@ export function BriefBuilder() {
                 <Textarea name="message" className="min-h-24" placeholder="Goals, constraints, links…" />
               </Field>
               <FormError message={error} />
-              <Button type="submit" className="w-full" disabled={state === "sending"}>
+              <Button type="submit" arrow className="w-full" disabled={state === "sending"}>
                 {state === "sending" ? "Sending…" : "Send my brief"}
               </Button>
             </form>
@@ -223,8 +227,8 @@ export function BriefBuilder() {
           <ArrowLeft className="size-4" /> Back
         </button>
         {step < 3 && (
-          <Button type="button" onClick={() => setStep((s) => s + 1)} disabled={!canNext}>
-            {step === 2 ? "See my plan" : "Continue"} <ArrowRight className="size-4" />
+          <Button type="button" arrow onClick={() => setStep((s) => s + 1)} disabled={!canNext}>
+            {step === 2 ? "See my plan" : "Continue"}
           </Button>
         )}
       </div>
@@ -235,7 +239,7 @@ export function BriefBuilder() {
 function Step({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="fade-up">
-      <p className="display text-3xl">{title}</p>
+      <p className="text-[clamp(1.6rem,3vw,2.1rem)] leading-tight tracking-[-0.045em]">{title}</p>
       {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}
       <div className="mt-6 space-y-6">{children}</div>
     </div>
@@ -249,13 +253,13 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "flex items-center justify-between border px-5 py-4 text-left text-[15px] transition-all",
-        active ? "border-accent bg-accent/[0.07] shadow-[0_0_0_3px_rgb(91_140_255/0.15)]" : "border-line hover:border-fg/25 hover:bg-card",
+        "flex items-center justify-between rounded-2xl border px-5 py-[1.125rem] text-left text-base transition-all",
+        active ? "border-fg bg-card-strong shadow-[0_0_0_1px_var(--fg)]" : "border-line hover:border-fg/40 hover:bg-card-strong",
       )}
     >
       {children}
-      <span className={cn("flex size-5 items-center justify-center rounded-full border transition-all", active ? "border-accent bg-accent" : "border-line")}>
-        {active && <Check className="size-3 text-white" />}
+      <span className={cn("flex size-5 items-center justify-center rounded-full border transition-all", active ? "border-transparent bg-invert" : "border-line")}>
+        {active && <Check className="size-3 text-invert-fg" />}
       </span>
     </button>
   );
@@ -274,7 +278,7 @@ function Group({ label, options, value, onChange }: { label: string; options: st
             onClick={() => onChange(o)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm transition-colors",
-              value === o ? "border-transparent bg-invert text-invert-fg" : "border-line hover:border-fg/30",
+              value === o ? "border-transparent bg-invert text-invert-fg" : "border-line hover:border-fg/40",
             )}
           >
             {o}

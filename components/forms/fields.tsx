@@ -40,7 +40,7 @@ export function useLeadSubmit() {
 }
 
 const inputBase =
-  "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base sm:text-[15px] text-fg placeholder:text-faint outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/15";
+  "w-full rounded-2xl border border-line bg-card-strong px-4 py-3.5 text-base sm:text-[15px] text-fg placeholder:text-faint outline-none transition-[border-color,box-shadow] focus:border-accent focus:ring-4 focus:ring-accent/15";
 
 export function Field({
   label,
@@ -60,7 +60,7 @@ export function Field({
         {hint && <span className="text-xs font-normal text-faint">{hint}</span>}
       </span>
       {children}
-      {error?.[0] && <span className="mt-1.5 block text-xs text-red-500">{error[0]}</span>}
+      {error?.[0] && <span className="mt-1.5 block text-[13px] text-[color-mix(in_srgb,#e5484d_80%,var(--fg))]">{error[0]}</span>}
     </label>
   );
 }
@@ -102,7 +102,7 @@ export function Honeypot() {
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+    <p role="alert" className="rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-fg">
       {message}
     </p>
   );

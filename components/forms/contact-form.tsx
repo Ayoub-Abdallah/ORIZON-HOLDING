@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/design/primitives";
 import { Field, FormError, Honeypot, Input, Select, Textarea, formToObject, useLeadSubmit } from "./fields";
 
 const topics = ["AI solution", "Custom software", "Enterprise program", "Partnership", "Other"] as const;
@@ -59,8 +59,8 @@ export function ContactForm() {
       </Field>
       <FormError message={error} />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-faint">We reply within one business day. No spam, ever.</p>
-        <Button type="submit" disabled={state === "sending"}>
+        <p className="text-[13px] text-faint">We reply within one business day. No spam, ever.</p>
+        <Button type="submit" arrow disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : "Send message"}
         </Button>
       </div>
@@ -70,7 +70,7 @@ export function ContactForm() {
 
 export function Success({ title, text, onReset }: { title: string; text: string; onReset?: () => void }) {
   return (
-    <div role="status" className="flex flex-col items-start gap-4 border border-line bg-card p-8 fade-up">
+    <div role="status" className="flex flex-col items-start gap-4 rounded-2xl border border-line bg-card p-8 fade-up">
       <CheckCircle2 className="size-8 text-accent" strokeWidth={1.5} />
       <div>
         <p className="text-xl font-medium">{title}</p>

@@ -1,0 +1,884 @@
+/* ORIZON design system: the pieces every page is built from.
+   Measures are multiples of --u (see globals.css), read straight off the design. */
+
+.page {
+  --ink: #0b0d12;
+  --soft: #4a4e59;
+  --rule: #b9bdc9;
+  position: relative;
+  overflow: clip;
+  background: #f7f7fa;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+
+  /* Colour tokens for everything built on the page; .night flips them on dark panels. */
+  --bg: #f7f7fa;
+  --fg: #0b0d12;
+  --muted: #4a4e59;
+  --faint: #646977;
+  --line: rgb(24 30 48 / 0.16);
+  --card: rgb(255 255 255 / 0.6);
+  --card-strong: #fff;
+  --invert-bg: #0b0d12;
+  --invert-fg: #fff;
+  --accent: #46598a;
+  color-scheme: light;
+  word-spacing: 0.04em;
+}
+
+.night {
+  --bg: #07090e;
+  --fg: #fff;
+  --muted: rgb(255 255 255 / 0.74);
+  --faint: rgb(255 255 255 / 0.58);
+  --line: rgb(255 255 255 / 0.17);
+  --card: rgb(255 255 255 / 0.05);
+  --card-strong: rgb(255 255 255 / 0.07);
+  --invert-bg: #fff;
+  --invert-fg: #0a0b0f;
+  --accent: #b9cbf5;
+  color: #fff;
+  color-scheme: dark;
+}
+
+/* ---------- type and buttons ---------- */
+
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 7);
+  height: calc(var(--u) * 27);
+  padding-inline: calc(var(--u) * 13);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: calc(var(--u) * 8.7);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  word-spacing: 0.08em;
+  white-space: nowrap;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
+}
+.button svg,
+.textLink svg {
+  width: calc(var(--u) * 8.5);
+  height: calc(var(--u) * 8.5);
+  transition: transform 0.25s;
+}
+.button:hover svg,
+.textLink:hover svg {
+  transform: translateX(calc(var(--u) * 2));
+}
+.button:active {
+  transform: scale(0.98);
+}
+.solid {
+  background: #fff;
+  color: #0a0b0f;
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 12) rgb(255 255 255 / 0.1);
+}
+.solid:hover {
+  background: #e6e8ee;
+}
+.glass {
+  border-color: rgb(255 255 255 / 0.28);
+  color: #fff;
+}
+.glass:hover {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.08);
+}
+.outline {
+  border-color: #a9aebb;
+}
+.outline:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.eyebrow,
+.overline {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6.5);
+  font-size: calc(var(--u) * 7.9);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.eyebrow i {
+  width: calc(var(--u) * 19);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+.overline {
+  font-weight: 500;
+}
+
+.title {
+  font-size: calc(var(--u) * 25.4);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.subtitle {
+  font-size: calc(var(--u) * 19);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.052em;
+}
+.lead {
+  font-size: calc(var(--u) * 10);
+  line-height: 1.5;
+}
+.small {
+  font-size: calc(var(--u) * 8.7);
+  line-height: 1.5;
+  color: var(--soft);
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 8.8);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.soft {
+  color: #7d8190;
+}
+.night .soft {
+  color: #8f92a3;
+}
+/* Follow the surface they sit on. */
+.primary {
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+}
+.primary:hover {
+  opacity: 0.86;
+}
+.secondary {
+  border-color: color-mix(in srgb, var(--fg) 32%, transparent);
+  color: var(--fg);
+}
+.secondary:hover {
+  border-color: var(--fg);
+}
+.button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.container {
+  width: min(calc(var(--u) * 717), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ---------- hero ---------- */
+
+/* Night turns into daylight behind the four pillars. */
+.dawn {
+  --c: 247 247 250;
+  position: absolute;
+  inset: calc(var(--u) * 340) 0 0;
+  mask: linear-gradient(transparent, #000 calc(var(--u) * 50));
+  background: radial-gradient(
+    ellipse calc(var(--u) * 1002) calc(var(--u) * 409) at 50% calc(var(--u) * -136),
+    transparent 46%,
+    rgb(120 132 160 / 0.05) 52%,
+    rgb(140 150 176 / 0.17) 59%,
+    rgb(166 174 197 / 0.3) 64%,
+    rgb(190 196 214 / 0.42) 69%,
+    rgb(206 211 225 / 0.57) 73.5%,
+    rgb(222 225 235 / 0.73) 78%,
+    rgb(234 236 243 / 0.86) 83%,
+    rgb(243 243 248 / 0.95) 89%,
+    rgb(var(--c)) 96%
+  );
+}
+
+.pillars {
+  position: relative;
+  display: grid;
+}
+.pillars li {
+  position: relative;
+  padding: calc(var(--u) * 18) calc(var(--u) * 12) calc(var(--u) * 16) calc(var(--u) * 25.5);
+  border-radius: calc(var(--u) * 9);
+  background: linear-gradient(180deg, rgb(132 146 176 / 0.13), rgb(20 25 36 / 0.32) 45%, rgb(20 25 36 / 0.3) 74%, rgb(150 158 180 / 0.1));
+  backdrop-filter: blur(calc(var(--u) * 3));
+}
+/* Hairline frame, lit near the top and dissolving into the daylight below. */
+.pillars li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.5) 24%, rgb(255 255 255 / 0.3) 60%, rgb(255 255 255 / 0.14));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 29);
+  height: calc(var(--u) * 29);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 25%, #565c6b, #2f3441 75%);
+}
+.badge svg {
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 21);
+}
+/* Stock icons fill their box; ours carry their own margin. */
+.badge :global(.lucide) {
+  width: calc(var(--u) * 13.5);
+  height: calc(var(--u) * 13.5);
+  stroke-width: 1.6;
+}
+.pillars h2 {
+  margin-top: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 11.4);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.042em;
+  word-spacing: 0.1em;
+  white-space: nowrap;
+}
+.pillars p {
+  margin-top: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 8.9);
+  line-height: 1.42;
+  color: rgb(255 255 255 / 0.86);
+  text-shadow: 0 0 calc(var(--u) * 5) rgb(20 24 34 / 0.55);
+}
+
+.hero {
+  position: relative;
+  color: #fff;
+}
+.sky {
+  position: absolute;
+  inset: 0 0 calc(var(--u) * -100);
+  overflow: hidden;
+  background: #020305;
+}
+.sky img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: none;
+  object-fit: cover;
+  object-position: 100% 0;
+}
+.sky .dawn {
+  inset: auto 0 0;
+  height: calc(var(--u) * 300);
+}
+.heroInner {
+  position: relative;
+}
+.heroTitle {
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.031em;
+  text-wrap: balance;
+}
+.heroTitle span {
+  display: block;
+  color: #8f92a3;
+}
+.heroLead {
+  font-size: calc(var(--u) * 10.1);
+  line-height: 1.5;
+  color: #e9eaf0;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ---------- daylight ---------- */
+
+.daylight {
+  position: relative;
+  isolation: isolate;
+}
+/* Both layers start transparent, so the hero's night dissolves into them without a seam. */
+.daylight::before,
+.daylight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.daylight::before {
+  background: linear-gradient(97deg, #fafafc 14%, #eceef3 56%, #d3d7e2);
+  mask: linear-gradient(transparent calc(var(--u) * 30), #000 calc(var(--u) * 320));
+}
+.daylight::after {
+  bottom: auto;
+  height: min(100%, calc(var(--u) * 1175));
+  background: url("/images/landing/daylight.webp") top / 100% 100% no-repeat;
+  mask: linear-gradient(#000 45%, transparent);
+}
+
+.section {
+  position: relative;
+}
+.heading {
+  display: grid;
+  align-content: start;
+}
+.heading .lead {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.heading .title {
+  text-wrap: balance;
+}
+.center {
+  justify-items: center;
+  text-align: center;
+}
+.split {
+  display: grid;
+}
+.split > *,
+.tiles > *,
+.cells > *,
+.steps > * {
+  min-width: 0;
+}
+
+/* ---------- surfaces ---------- */
+
+/* White glass on daylight. */
+.glassCard {
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: calc(var(--u) * 6);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.5));
+  box-shadow: 0 calc(var(--u) * 5) calc(var(--u) * 18) rgb(40 50 84 / 0.08);
+}
+/* Dark panel lit by artwork. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 9);
+  background: #05070b;
+  box-shadow: calc(var(--u) * 8) calc(var(--u) * 11) calc(var(--u) * 26) calc(var(--u) * -8) rgb(28 36 60 / 0.42);
+}
+.panelArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- blocks ---------- */
+
+.tiles {
+  display: grid;
+  gap: calc(var(--u) * 6.4);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 13);
+  transition: translate 0.3s, box-shadow 0.3s;
+}
+.tile:hover {
+  translate: 0 calc(var(--u) * -2);
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 24) rgb(40 50 84 / 0.14);
+}
+.tile.panel:hover {
+  box-shadow: calc(var(--u) * 8) calc(var(--u) * 14) calc(var(--u) * 28) calc(var(--u) * -8) rgb(28 36 60 / 0.55);
+}
+.tile h3,
+.cell h3,
+.step h3,
+.row h3 {
+  font-size: calc(var(--u) * 11.4);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.042em;
+  word-spacing: 0.1em;
+}
+.tile p,
+.cell p,
+.step p,
+.row p {
+  font-size: calc(var(--u) * 8.9);
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.tile h3 + p,
+.cell h3 + p,
+.step h3 + p {
+  margin-top: calc(var(--u) * 4);
+}
+.index {
+  font-size: calc(var(--u) * 7.9);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 25%, #565c6b, #232833 75%);
+  color: #fff;
+}
+.icon svg {
+  width: calc(var(--u) * 11.5);
+  height: calc(var(--u) * 11.5);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 3);
+}
+.tags li {
+  padding: calc(var(--u) * 2) calc(var(--u) * 6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: calc(var(--u) * 7.6);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+}
+
+/* Facts on a hairline grid. */
+.cells {
+  display: grid;
+}
+.cell {
+  padding-top: calc(var(--u) * 9);
+  border-top: 1px solid var(--line);
+}
+.cell .icon,
+.cell .index {
+  margin-bottom: calc(var(--u) * 9);
+}
+
+/* Numbered path, drawn like the "scroll to explore" marker. */
+.steps {
+  display: grid;
+}
+.step {
+  position: relative;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * 5);
+  background: var(--line);
+}
+.step i {
+  position: relative;
+  display: block;
+  width: calc(var(--u) * 10);
+  height: calc(var(--u) * 10);
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bg) 12%, var(--fg) 16% 36%, transparent 42%), var(--bg);
+}
+
+/* Full-width rows between hairlines. */
+.rows {
+  border-top: 1px solid var(--line);
+}
+.rows > * {
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  display: grid;
+  align-items: center;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
+  border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.ring svg {
+  width: calc(var(--u) * 10.5);
+}
+a:hover > .ring,
+.ring:is(a, button):hover {
+  border-color: var(--invert-bg);
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+}
+.thumb {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 5);
+  background: #05070b;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover > .thumb img {
+  scale: 1.05;
+}
+.checks {
+  display: grid;
+}
+.checks li {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 7);
+  font-size: calc(var(--u) * 9.4);
+  line-height: 1.4;
+}
+.checks svg {
+  flex: none;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  translate: 0 calc(var(--u) * 1);
+}
+
+/* ---------- call to action ---------- */
+
+.cta {
+  width: min(calc(var(--u) * 717), 100% - 2.5rem);
+  margin-inline: auto;
+}
+.cta > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 9);
+  background: #0a0c11;
+  color: #fff;
+  box-shadow: calc(var(--u) * 14) calc(var(--u) * 11) calc(var(--u) * 24) calc(var(--u) * -8) rgb(28 36 60 / 0.5);
+}
+.cta img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right;
+}
+.cta > div > :not(img) {
+  position: relative;
+}
+.cta .title span {
+  display: block;
+}
+.ctaLead {
+  font-size: calc(var(--u) * 11.2);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: #e2e4eb;
+}
+
+/* ---------- desktop composition ---------- */
+
+@media (min-width: 1180px) {
+  .pillars {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pillars li {
+    height: calc(var(--u) * 116);
+  }
+  .pillars p span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .heroInner {
+    width: calc(var(--u) * 717);
+    min-height: calc(var(--u) * 390);
+    margin-inline: auto;
+    padding: calc(var(--u) * 103) 0 calc(var(--u) * 58) calc(var(--u) * 21);
+  }
+  .heroInner[data-pillars] {
+    padding-bottom: calc(var(--u) * 46);
+  }
+  .heroInner::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--u) * -1.5);
+    top: calc(var(--u) * 103);
+    bottom: calc(var(--u) * 66);
+    width: 1px;
+    background: rgb(255 255 255 / 0.17);
+  }
+  .sky img {
+    width: 100%;
+    height: 100%;
+  }
+  .heroTitle {
+    width: calc(var(--u) * 430);
+    margin-top: calc(var(--u) * 12.2);
+    font-size: calc(var(--u) * 42);
+  }
+  .heroTitle[data-long] {
+    font-size: calc(var(--u) * 37);
+  }
+  .heroLead {
+    width: calc(var(--u) * 282);
+    margin-top: calc(var(--u) * 20);
+  }
+  .actions {
+    gap: calc(var(--u) * 11);
+    margin-top: calc(var(--u) * 20);
+  }
+  .heroPillars {
+    position: relative;
+    width: calc(var(--u) * 717);
+    margin-inline: auto;
+  }
+
+  .section {
+    margin-top: calc(var(--u) * 66);
+  }
+  .daylight > .section:first-child {
+    margin-top: 0;
+    padding-top: calc(var(--u) * 58);
+  }
+  .heading .title {
+    margin-top: calc(var(--u) * 11);
+  }
+  .heading .lead {
+    width: calc(var(--u) * 290);
+    margin-top: calc(var(--u) * 9);
+  }
+  .headingBody {
+    margin-top: calc(var(--u) * 28);
+  }
+  .panel[data-pad] {
+    padding: calc(var(--u) * 30);
+  }
+  .cells {
+    gap: calc(var(--u) * 24) calc(var(--u) * 18);
+  }
+  .step {
+    padding-right: calc(var(--u) * 14);
+  }
+  .step::before {
+    left: calc(var(--u) * 10);
+    right: 0;
+    height: 1px;
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  .step .index {
+    display: block;
+    margin: calc(var(--u) * 12) 0 calc(var(--u) * 5);
+  }
+
+  .cta {
+    padding-block: calc(var(--u) * 24.5) calc(var(--u) * 30);
+  }
+  .section + .cta {
+    padding-top: calc(var(--u) * 66);
+  }
+  .cta > div {
+    min-height: calc(var(--u) * 183);
+    padding: calc(var(--u) * 24) calc(var(--u) * 30) calc(var(--u) * 16);
+  }
+  .cta .title {
+    margin-top: calc(var(--u) * 12.4);
+    letter-spacing: -0.024em;
+  }
+  .ctaLead {
+    max-width: calc(var(--u) * 262);
+    margin-top: calc(var(--u) * 8.5);
+  }
+  .ctaActions {
+    display: flex;
+    gap: calc(var(--u) * 8);
+    margin-top: calc(var(--u) * 16.5);
+  }
+}
+
+/* ---------- tablet and phone ---------- */
+
+@media (max-width: 1179.98px) {
+  .dawn {
+    inset: 0;
+    mask: none;
+    background: linear-gradient(
+      180deg,
+      transparent calc(100% - 30rem),
+      rgb(150 160 186 / 0.14) calc(100% - 20rem),
+      rgb(206 211 225 / 0.5) calc(100% - 9rem),
+      #f7f7fa calc(100% - 1.5rem)
+    );
+  }
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .pillars li {
+    padding: 1.5rem 1.25rem;
+    background: linear-gradient(180deg, rgb(60 70 94 / 0.5), rgb(38 45 62 / 0.62));
+  }
+
+  .sky {
+    bottom: -5rem;
+  }
+  .sky .dawn {
+    height: 13rem;
+    background: linear-gradient(180deg, transparent, rgb(150 160 186 / 0.2) 40%, rgb(206 211 225 / 0.62) 72%, #f7f7fa 97%);
+  }
+  .sky img {
+    top: max(calc(100svh - 78vw), 30rem);
+    width: 135vw;
+    height: auto;
+    mask: linear-gradient(transparent, #000 14%);
+  }
+  /* The banner fills the first screen. */
+  .heroInner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: calc(100% - 2.5rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: clamp(7rem, 17svh, 12rem) 0 max(46vw, 12rem);
+  }
+  .heroTitle {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+    font-size: clamp(2.5rem, 11.4vw, 5.25rem);
+  }
+  .heroLead {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+  .actions {
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+  .heroPillars {
+    position: relative;
+    width: calc(100% - 2.5rem);
+    margin: -6rem auto 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .section {
+    margin-top: 5.5rem;
+  }
+  .daylight > .section:first-child {
+    margin-top: 0;
+    padding-top: 5rem;
+  }
+  .heading .title,
+  .cta .title {
+    margin-top: 1.25rem;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+  }
+  .heading .lead {
+    max-width: 36rem;
+    margin-top: 1rem;
+  }
+  .headingBody {
+    margin-top: 2.25rem;
+  }
+  .panel[data-pad] {
+    padding: 2.5rem 1.5rem;
+  }
+  .cells {
+    gap: 2.25rem 1.25rem;
+  }
+  .steps {
+    gap: 0;
+  }
+  .step {
+    padding: 0 0 2rem 2.5rem;
+  }
+  .step::before {
+    left: calc(var(--u) * 5);
+    top: calc(var(--u) * 10);
+    bottom: 0;
+    width: 1px;
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  .step i {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .step .index {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .cta {
+    padding-bottom: 4rem;
+  }
+  .section + .cta {
+    padding-top: 5.5rem;
+  }
+  .cta > div {
+    padding: 3rem 1.5rem 14rem;
+  }
+  .cta img {
+    inset: auto 0 0;
+    height: 17rem;
+    object-position: 74% center;
+    mask: linear-gradient(transparent, #000 30%);
+  }
+  .ctaLead {
+    margin-top: 1rem;
+  }
+  .ctaActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .pillars h2 {
+    font-size: 1.05rem;
+    white-space: normal;
+  }
+  .sky img {
+    top: max(calc(100svh - 92vw), 31rem);
+    width: 165vw;
+  }
+  .heroInner {
+    padding-bottom: max(64vw, 14rem);
+  }
+  .actions > .button {
+    flex: 1 1 auto;
+    padding-inline: 1rem;
+  }
+}

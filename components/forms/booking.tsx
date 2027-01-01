@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CalendarCheck, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatSlot, slotTime, upcomingDays, type Day } from "@/lib/slots";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/design/primitives";
 import { site } from "@/lib/content";
 import { Field, FormError, Honeypot, Input, Select, formToObject, useLeadSubmit } from "./fields";
 
@@ -39,12 +39,12 @@ export function BookingWidget() {
   const current = days.find((d) => d.key === day) ?? days[0];
 
   if (!current) {
-    return <div className="h-64 animate-pulse bg-card" aria-label="Loading availability" />;
+    return <div className="h-64 animate-pulse rounded-2xl bg-card" aria-label="Loading availability" />;
   }
 
   if (booked) {
     return (
-      <div role="status" className="border border-line bg-card p-8 fade-up">
+      <div role="status" className="rounded-2xl border border-line bg-card p-8 fade-up">
         <CalendarCheck className="size-8 text-accent" strokeWidth={1.5} />
         <p className="mt-4 text-xl font-medium">You're booked.</p>
         <p className="mt-2 text-muted">
@@ -94,7 +94,7 @@ export function BookingWidget() {
               setSlot(null);
             }}
             className={cn(
-              "flex min-w-[68px] flex-col items-center rounded-xl border px-3 py-2.5 text-sm transition-colors",
+              "flex min-w-[68px] flex-col items-center rounded-2xl border px-3 py-3 text-sm transition-colors",
               d.key === day ? "border-transparent bg-invert text-invert-fg" : "border-line bg-card hover:bg-card-strong",
             )}
           >
@@ -115,9 +115,9 @@ export function BookingWidget() {
               disabled={isTaken}
               onClick={() => setSlot(s)}
               className={cn(
-                "h-10 rounded-lg border text-sm transition-colors",
+                "h-11 rounded-full border text-sm tabular-nums transition-colors",
                 isTaken && "cursor-not-allowed line-through opacity-35",
-                slot === s ? "border-accent bg-accent text-white" : "border-line hover:border-fg/30",
+                slot === s ? "border-transparent bg-invert text-invert-fg" : "border-line hover:border-fg/40",
               )}
             >
               {slotTime(s)}
@@ -154,7 +154,7 @@ export function BookingWidget() {
           </div>
           <div className="mt-5 space-y-4">
             <FormError message={error} />
-            <Button type="submit" className="w-full sm:w-auto" disabled={state === "sending" || !slot}>
+            <Button type="submit" arrow className="w-full sm:w-auto" disabled={state === "sending" || !slot}>
               {state === "sending" ? "Booking…" : slot ? `Book ${formatSlot(slot)}` : "Book"}
             </Button>
           </div>

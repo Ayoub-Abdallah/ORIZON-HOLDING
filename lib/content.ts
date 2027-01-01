@@ -35,6 +35,93 @@ export const nav = [
   { label: "Careers", href: "/careers" },
 ];
 
+/** Header menus. Entries with `items` open a dropdown; the rest are plain links. */
+export const menu: { label: string; href: string; items?: { label: string; href: string; hint?: string }[] }[] = [
+  {
+    label: "Solutions",
+    href: "/solutions",
+    items: [
+      { label: "Intelligence", href: "/solutions/intelligence", hint: "AI & large language models" },
+      { label: "Software Engineering", href: "/solutions/software-engineering", hint: "Custom software, built to last" },
+      { label: "Digital Products", href: "/solutions/digital-products", hint: "Apps, websites & experiences" },
+      { label: "Data & Platforms", href: "/solutions/data-platforms", hint: "Information into advantage" },
+      { label: "Cloud & Infrastructure", href: "/solutions/cloud-infrastructure", hint: "The foundation that scales" },
+      { label: "Cybersecurity & Trust", href: "/solutions/cybersecurity", hint: "Security, engineered in" },
+      { label: "Enterprise Systems", href: "/solutions/enterprise-systems", hint: "The operational backbone" },
+      { label: "All solutions", href: "/solutions", hint: "The whole stack" },
+    ],
+  },
+  { label: "AI", href: "/ai" },
+  { label: "Enterprise", href: "/enterprise" },
+  {
+    label: "Company",
+    href: "/about",
+    items: [
+      { label: "About us", href: "/about", hint: "Who we are" },
+      { label: "Newsroom", href: "/resources#newsroom", hint: "Announcements & press" },
+      { label: "Contact", href: "/contact", hint: "Talk to the team" },
+    ],
+  },
+  { label: "Careers", href: "/careers" },
+  {
+    label: "Resources",
+    href: "/resources",
+    items: [
+      { label: "Documentation", href: "/resources#documentation", hint: "What ships with every system" },
+      { label: "Blog", href: "/resources#blog", hint: "The Horizon Brief" },
+      { label: "Research", href: "/resources#research", hint: "Applied AI we work on" },
+      { label: "Support", href: "/resources#support", hint: "Concierge & team" },
+    ],
+  },
+];
+
+export const footerLinks = [
+  {
+    title: "Solutions",
+    links: [
+      { label: "AI & Machine Learning", href: "/solutions/intelligence" },
+      { label: "Software Engineering", href: "/solutions/software-engineering" },
+      { label: "Data & Analytics", href: "/solutions/data-platforms" },
+      { label: "Cybersecurity", href: "/solutions/cybersecurity" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Careers", href: "/careers" },
+      { label: "Newsroom", href: "/resources#newsroom" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Documentation", href: "/resources#documentation" },
+      { label: "Blog", href: "/resources#blog" },
+      { label: "Research", href: "/resources#research" },
+      { label: "Support", href: "/resources#support" },
+    ],
+  },
+];
+
+/** Paste each profile URL here. Until one is set, its footer icon is shown but not clickable. */
+export const social = { linkedin: "", github: "", youtube: "", x: "" };
+
+/** Figures beside "A Complete Intelligence Stack" on the home page. */
+export const stats = [
+  { value: "120K+", label: "Events Analyzed" },
+  { value: "24.8K+", label: "Entities Processed" },
+  { value: "0.937", label: "AUC Performance" },
+  { value: "58", label: "Risk Score (Internal + External)" },
+];
+
+/**
+ * Client logos for the "Real impact" section, e.g. { name: "Client", logo: "/images/clients/client.svg" }.
+ * Add a client only with their written approval. While this is empty the section shows the sectors we serve.
+ */
+export const clients: { name: string; logo: string }[] = [];
+
 export type Division = {
   slug: string;
   index: string;
@@ -355,3 +442,56 @@ export const founder = {
     "We begin where we are strongest: artificial intelligence, large language models, and software. We earn trust one delivered system at a time, reinvest every advantage, and compound relentlessly.",
   ],
 };
+
+/** Quotes in the home page carousel. Client testimonials go here too, once the client has approved the wording. */
+export const voices = [
+  { quote: founder.quote, name: founder.name, role: founder.role },
+  {
+    quote: "We earn trust one delivered system at a time, reinvest every advantage, and compound relentlessly.",
+    name: founder.name,
+    role: founder.role,
+  },
+  {
+    quote: "We begin where we are strongest: artificial intelligence, large language models, and software.",
+    name: founder.name,
+    role: founder.role,
+  },
+];
+
+export const resources = [
+  {
+    id: "documentation",
+    name: "Documentation",
+    text: "Every system we deliver ships with full documentation and a clean handover: architecture, operations and everything your team needs to own it.",
+    cta: "See how we deliver",
+    href: "/enterprise",
+  },
+  {
+    id: "blog",
+    name: "Blog",
+    text: "The Horizon Brief: monthly notes on applied AI and engineering. No noise. Leave your email and it comes to your inbox.",
+    cta: "Subscribe",
+    href: "#newsletter",
+  },
+  {
+    id: "research",
+    name: "Research",
+    text: "The applied AI behind our solutions: private knowledge assistants, autonomous agents, document intelligence, vision and sovereign language models.",
+    cta: "Explore AI solutions",
+    href: "/ai#catalog",
+  },
+  {
+    id: "newsroom",
+    name: "Newsroom",
+    text: "Announcements from ORIZON, and the place to start for press and partnership enquiries.",
+    cta: "Contact the team",
+    href: "/contact",
+  },
+  {
+    id: "support",
+    name: "Support",
+    text: `The AI concierge answers at any hour, in English, French or Arabic, and hands you to a person whenever you ask. The team is here ${site.hours}.`,
+    cta: "Get support",
+    href: "/contact",
+  },
+];

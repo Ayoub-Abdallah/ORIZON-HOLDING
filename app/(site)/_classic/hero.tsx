@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink } from "./ui";
 
 const words = ["think", "design", "build", "deploy", "scale"];
 

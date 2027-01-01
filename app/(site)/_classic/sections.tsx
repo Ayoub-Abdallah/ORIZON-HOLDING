@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { deliverySteps, divisions, industries, offers } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { ButtonLink, DivisionIcon, Section, SectionHeader } from "@/components/ui";
-import { ChatButton } from "@/components/site/chat-button";
+import { ButtonLink, DivisionIcon, Section, SectionHeader } from "./ui";
+import { ChatButton } from "./chat-button";
 import { photo, photos } from "@/lib/images";
 
 /** Service cards: each division with its artwork as the card background. */

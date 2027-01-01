@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { roles } from "@/lib/content";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/design/primitives";
 import { Success } from "./contact-form";
 import { Field, FormError, Honeypot, Input, Select, Textarea, formToObject, useLeadSubmit } from "./fields";
 
@@ -57,7 +57,7 @@ export function ApplicationForm() {
         <Textarea name="message" invalid={!!fields.message} />
       </Field>
       <FormError message={error} />
-      <Button type="submit" disabled={state === "sending"}>
+      <Button type="submit" arrow disabled={state === "sending"}>
         {state === "sending" ? "Sending…" : "Submit application"}
       </Button>
     </form>

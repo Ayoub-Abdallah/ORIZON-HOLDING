@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { roles, values } from "@/lib/content";
-import { ButtonLink, PageHero, Section, SectionHeader } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { Page, PageHero } from "@/components/design/blocks";
+import { Arrow } from "@/components/design/icons";
+import { ButtonLink, Heading, Section } from "@/components/design/primitives";
 import { ApplicationForm } from "@/components/forms/application-form";
-import { photo, photos } from "@/lib/images";
+import d from "@/components/design/design.module.css";
+import arc from "@/public/images/pages/arc.webp";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -12,56 +15,59 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <>
-      <PageHero
-        image={photo(photos.blackCircuit, 1920)}
-        eyebrow="Careers"
-        title="Build the systems that move the world."
-        lead="Small teams, clear owners, short cycles. We hire people who compound — and give them the hardest, most meaningful problems we can find."
-      >
-        <ButtonLink href="#roles" arrow>
-          See open roles
-        </ButtonLink>
-      </PageHero>
+    <Page
+      hero={
+        <PageHero
+          art={arc}
+          eyebrow="Careers"
+          title="Build the systems"
+          soft="that move the world."
+          lead="Small teams, clear owners, short cycles. We hire people who compound — and give them the hardest, most meaningful problems we can find."
+        >
+          <ButtonLink href="#roles" variant="solid" arrow>
+            See open roles
+          </ButtonLink>
+        </PageHero>
+      }
+    >
+      <Section id="roles">
+        <Heading eyebrow="Open roles" title="Where you" soft="could fit." />
+        <ul className={cn(d.rows, d.headingBody)}>
+          {roles.map((r) => (
+            <li key={r.title} data-reveal>
+              <a href="#apply" className={cn(d.row, "grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-[calc(var(--u)*11)] desk:grid-cols-[1.4fr_1fr_1fr_auto]")}>
+                <h3 className="!text-[calc(var(--u)*14)] !font-normal">{r.title}</h3>
+                <p className="col-start-1 desk:col-start-auto">{r.team}</p>
+                <p className="col-start-1 desk:col-start-auto">{r.type}</p>
+                <span className={cn(d.ring, "col-start-2 row-span-3 row-start-1 desk:col-start-auto desk:row-auto")}>
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <Section tone="light" id="roles">
-        <div className="container-x">
-          <SectionHeader eyebrow="Open roles" title="Where you could fit." />
-          <ul className="mt-14 divide-y divide-line border-y border-line">
-            {roles.map((r) => (
-              <li key={r.title} data-reveal>
-                <a href="#apply" className="group grid gap-2 py-7 sm:grid-cols-[1.4fr_1fr_1fr_24px] sm:items-center">
-                  <span className="text-lg font-medium">{r.title}</span>
-                  <span className="text-sm text-muted">{r.team}</span>
-                  <span className="text-sm text-muted">{r.type}</span>
-                  <ArrowUpRight className="hidden size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg sm:block" />
-                </a>
+      <Section className={cn(d.split, "gap-10 pb-[calc(var(--u)*60)] desk:grid-cols-[1fr_1.35fr] desk:gap-[calc(var(--u)*36)]")}>
+        <div>
+          <Heading
+            eyebrow="Apply"
+            title="Show us what"
+            soft="you’ve built."
+            lead="No cover-letter theatre. A link to your work and a few honest lines go a long way."
+          />
+          <ul className="mt-[calc(var(--u)*20)]" data-reveal>
+            {values.map((v) => (
+              <li key={v.name} className="border-t border-line py-[calc(var(--u)*7)] text-[calc(var(--u)*8.9)] leading-normal text-muted last:border-b">
+                <strong className="font-semibold text-fg">{v.name}.</strong> {v.line}
               </li>
             ))}
           </ul>
         </div>
-      </Section>
-
-      <Section tone="dark">
-        <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <SectionHeader eyebrow="Apply" title="Show us what you've built." lead="No cover-letter theatre. A link to your work and a few honest lines go a long way." />
-            <ul className="mt-10 space-y-4 text-sm text-muted" data-reveal>
-              {values.map((v) => (
-                <li key={v.name} className="flex gap-3">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>
-                    <span className="text-fg">{v.name}.</span> {v.line}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border border-line bg-card p-6 md:p-10" data-reveal>
-            <ApplicationForm />
-          </div>
+        <div className={cn(d.glassCard, "p-6 md:p-10")} data-reveal>
+          <ApplicationForm />
         </div>
       </Section>
-    </>
+    </Page>
   );
 }

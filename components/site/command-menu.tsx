@@ -47,6 +47,7 @@ export function CommandMenu() {
     };
     return [
       ...nav.map((n) => ({ label: n.label, group: "Pages", run: go(n.href), icon: <ArrowRight className="size-4" /> })),
+      { label: "Resources", group: "Pages", run: go("/resources"), icon: <ArrowRight className="size-4" /> },
       { label: "Contact", group: "Pages", run: go("/contact"), icon: <ArrowRight className="size-4" /> },
       ...divisions.map((d) => ({ label: d.name, hint: d.kicker, group: "Solutions", run: go(`/solutions/${d.slug}`), icon: <ArrowRight className="size-4" /> })),
       ...aiSolutions.map((s) => ({ label: s.name, group: "AI", run: go("/ai#catalog"), icon: <ArrowRight className="size-4" /> })),
